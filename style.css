@@ -1,0 +1,761 @@
+
+/* ===========================
+   GOOGLE FONT & RESET
+=========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --bg:#0d1117;
+    --card:#161b22;
+    --border:#30363d;
+
+    --text:#f0f6fc;
+    --muted:#8b949e;
+
+    --blue:#4fc3f7;
+    --red:#ff7043;
+    --purple:#ab47bc;
+    --green:#43a047;
+
+    --shadow:0 20px 60px rgba(0,0,0,.45);
+
+}
+
+/* Light Theme */
+
+body.light{
+
+    --bg:#f3f6fb;
+    --card:#ffffff;
+    --border:#d0d7de;
+
+    --text:#111827;
+    --muted:#6b7280;
+
+}
+
+/* ===========================
+        BODY
+=========================== */
+
+body{
+
+    background:var(--bg);
+    color:var(--text);
+
+    font-family:'Space Grotesk',sans-serif;
+
+    min-height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    transition:.4s;
+
+    overflow-x:hidden;
+
+}
+
+/* ===========================
+ BACKGROUND ANIMATION
+=========================== */
+
+.background{
+
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-1;
+
+}
+
+.background span{
+
+    position:absolute;
+
+    width:260px;
+    height:260px;
+
+    border-radius:50%;
+
+    filter:blur(100px);
+
+    opacity:.18;
+
+    animation:float 12s infinite alternate;
+
+}
+
+.background span:nth-child(1){
+
+    background:var(--blue);
+
+    top:-70px;
+    left:-60px;
+
+}
+
+.background span:nth-child(2){
+
+    background:var(--purple);
+
+    right:-80px;
+    top:25%;
+
+}
+
+.background span:nth-child(3){
+
+    background:var(--red);
+
+    bottom:-80px;
+    left:40%;
+
+}
+
+@keyframes float{
+
+    from{
+
+        transform:translateY(0px)
+                  translateX(0px);
+
+    }
+
+    to{
+
+        transform:translateY(-50px)
+                  translateX(35px);
+
+    }
+
+}
+
+/* ===========================
+ HEADER
+=========================== */
+
+header{
+
+    width:100%;
+    max-width:900px;
+
+    display:flex;
+
+    justify-content:space-between;
+    align-items:center;
+
+    margin-top:40px;
+    margin-bottom:30px;
+
+    padding:0 20px;
+
+}
+
+.logo{
+
+    font-size:45px;
+
+}
+
+header h1{
+
+    font-size:34px;
+    font-weight:700;
+
+}
+
+header p{
+
+    color:var(--muted);
+    margin-top:6px;
+
+}
+
+#themeToggle{
+
+    width:52px;
+    height:52px;
+
+    border:none;
+    border-radius:50%;
+
+    background:var(--card);
+
+    color:var(--text);
+
+    cursor:pointer;
+
+    font-size:22px;
+
+    transition:.3s;
+
+    box-shadow:var(--shadow);
+
+}
+
+#themeToggle:hover{
+
+    transform:rotate(180deg);
+
+}
+
+/* ===========================
+ MAIN CARD
+=========================== */
+
+.container{
+
+    width:100%;
+    display:flex;
+    justify-content:center;
+
+    padding:20px;
+
+}
+
+.card{
+
+    width:100%;
+    max-width:650px;
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:24px;
+
+    padding:35px;
+
+    box-shadow:var(--shadow);
+
+}
+```
+```css
+/* ===========================
+        TABS
+=========================== */
+
+.tabs{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-bottom:30px;
+}
+
+.tab{
+    background:transparent;
+    border:2px solid var(--border);
+    color:var(--muted);
+    padding:14px;
+    border-radius:14px;
+    cursor:pointer;
+    transition:.3s;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:15px;
+    font-weight:600;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+}
+
+.tab span{
+    font-size:13px;
+    font-weight:400;
+}
+
+.tab:hover{
+    border-color:var(--blue);
+    color:var(--text);
+    transform:translateY(-3px);
+}
+
+.tab.active{
+    background:rgba(79,195,247,.12);
+    border-color:var(--blue);
+    color:var(--blue);
+}
+
+/* ===========================
+        INPUT
+=========================== */
+
+.input-box{
+    margin-bottom:25px;
+}
+
+.input-box label{
+    display:block;
+    margin-bottom:10px;
+    color:var(--muted);
+    font-size:14px;
+}
+
+.input-wrapper{
+    position:relative;
+}
+
+.input-wrapper input{
+
+    width:100%;
+
+    padding:16px 65px 16px 18px;
+
+    border-radius:14px;
+
+    border:2px solid var(--border);
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    font-size:24px;
+
+    font-family:'DM Mono',monospace;
+
+    outline:none;
+
+    transition:.3s;
+
+}
+
+.input-wrapper input:focus{
+
+    border-color:var(--blue);
+
+    box-shadow:0 0 0 4px rgba(79,195,247,.15);
+
+}
+
+#unitBadge{
+
+    position:absolute;
+
+    right:18px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:var(--blue);
+
+    font-weight:bold;
+
+    font-family:'DM Mono',monospace;
+
+}
+
+/* ===========================
+    CONVERT BUTTON
+=========================== */
+
+.convert-btn{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:linear-gradient(
+        135deg,
+        var(--blue),
+        var(--purple)
+    );
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    margin-bottom:30px;
+
+}
+
+.convert-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 35px rgba(79,195,247,.35);
+
+}
+
+/* ===========================
+      SCALE BAR
+=========================== */
+
+.scale{
+
+    width:100%;
+
+    height:8px;
+
+    border-radius:50px;
+
+    background:#2b3137;
+
+    overflow:hidden;
+
+    position:relative;
+
+    margin-bottom:35px;
+
+}
+
+.scale-fill{
+
+    width:50%;
+
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        var(--blue),
+        var(--red)
+    );
+
+    transition:.4s;
+
+}
+
+.marker{
+
+    width:18px;
+    height:18px;
+
+    border-radius:50%;
+
+    background:white;
+
+    position:absolute;
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    border:3px solid var(--blue);
+
+    transition:.4s;
+
+}
+
+/* ===========================
+      RESULT CARDS
+=========================== */
+
+.results{
+
+    display:grid;
+
+    gap:16px;
+
+    margin-bottom:30px;
+
+}
+
+.result-card{
+
+    background:var(--bg);
+
+    border:1px solid var(--border);
+
+    border-radius:16px;
+
+    padding:18px 20px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    transition:.3s;
+
+}
+
+.result-card:hover{
+
+    transform:translateY(-3px);
+
+    border-color:var(--blue);
+
+}
+
+.result-card h3{
+
+    font-size:16px;
+
+    font-weight:600;
+
+}
+
+.value{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-family:'DM Mono',monospace;
+
+    font-size:22px;
+
+    font-weight:600;
+
+}
+
+.copy{
+
+    width:38px;
+
+    height:38px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:var(--card);
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.copy:hover{
+
+    transform:scale(1.1);
+
+}
+/* ===========================
+   TEMPERATURE FACTS
+=========================== */
+
+.facts{
+    margin-top:25px;
+    padding:20px;
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:16px;
+}
+
+.facts h2{
+    font-size:20px;
+    margin-bottom:10px;
+    color:var(--blue);
+}
+
+.facts p{
+    color:var(--muted);
+    line-height:1.7;
+    font-size:15px;
+}
+
+/* ===========================
+   HISTORY
+=========================== */
+
+.history{
+    margin-top:25px;
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:20px;
+}
+
+.history-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.history-header h2{
+    font-size:20px;
+}
+
+#clearHistory{
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:8px 14px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#clearHistory:hover{
+    background:#dc2626;
+}
+
+#historyList{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+#historyList li{
+    padding:12px;
+    border-radius:10px;
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* ===========================
+   TOAST
+=========================== */
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+
+    background:var(--green);
+    color:white;
+
+    padding:14px 22px;
+
+    border-radius:12px;
+
+    opacity:0;
+    pointer-events:none;
+
+    transform:translateY(20px);
+
+    transition:.35s;
+
+    font-weight:600;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer{
+    margin:35px 0 25px;
+    text-align:center;
+}
+
+footer p{
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:var(--bg);
+}
+
+::-webkit-scrollbar-thumb{
+    background:var(--blue);
+    border-radius:20px;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        text-align:center;
+        gap:15px;
+    }
+
+    .card{
+        padding:22px;
+    }
+
+    .tabs{
+        grid-template-columns:1fr;
+    }
+
+    .result-card{
+        flex-direction:column;
+        gap:12px;
+        text-align:center;
+    }
+
+    .value{
+        font-size:18px;
+    }
+
+    .convert-btn{
+        font-size:15px;
+    }
+
+    .input-wrapper input{
+        font-size:20px;
+    }
+
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.card{
+    animation:fadeUp .8s ease;
+}
+
+.result-card{
+    animation:fadeUp .5s ease;
+}
+
+.facts{
+    animation:fadeUp .7s ease;
+}
+
+.history{
+    animation:fadeUp .9s ease;
+}

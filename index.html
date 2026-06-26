@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter Pro</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background Animation -->
+    <div class="background">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Header -->
+    <header>
+
+        <div class="logo">
+            🌡️
+        </div>
+
+        <div>
+            <h1>Temperature Converter</h1>
+            <p>
+                Celsius • Fahrenheit • Kelvin
+            </p>
+        </div>
+
+        <button id="themeToggle">
+            🌙
+        </button>
+
+    </header>
+
+    <!-- Main Card -->
+
+    <main class="container">
+
+        <section class="card">
+
+            <!-- Tabs -->
+
+            <div class="tabs">
+
+                <button class="tab active"
+                        data-scale="C">
+                    °C
+                    <span>Celsius</span>
+                </button>
+
+                <button class="tab"
+                        data-scale="F">
+                    °F
+                    <span>Fahrenheit</span>
+                </button>
+
+                <button class="tab"
+                        data-scale="K">
+                    K
+                    <span>Kelvin</span>
+                </button>
+
+            </div>
+
+            <!-- Input -->
+
+            <div class="input-box">
+
+                <label>
+
+                    Enter Temperature
+
+                </label>
+
+                <div class="input-wrapper">
+
+                    <input
+                        type="number"
+                        id="temperature"
+                        placeholder="Enter value"
+                        step="any"
+                    >
+
+                    <span id="unitBadge">
+                        °C
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Convert -->
+
+            <button
+                id="convertBtn"
+                class="convert-btn">
+
+                Convert Temperature
+
+            </button>
+
+            <!-- Scale -->
+
+            <div class="scale">
+
+                <div class="scale-fill"
+                     id="scaleFill">
+
+                </div>
+
+                <div class="marker"
+                     id="marker">
+
+                </div>
+
+            </div>
+
+            <!-- Results -->
+
+            <div class="results">
+
+                <div class="result-card">
+
+                    <div>
+
+                        <h3>
+                            Celsius
+                        </h3>
+
+                    </div>
+
+                    <div class="value">
+
+                        <span id="celsiusValue">
+                            --
+                        </span>
+
+                        <button
+                            class="copy"
+                            data-copy="celsiusValue">
+
+                            📋
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="result-card">
+
+                    <div>
+
+                        <h3>
+                            Fahrenheit
+                        </h3>
+
+                    </div>
+
+                    <div class="value">
+
+                        <span id="fahrenheitValue">
+                            --
+                        </span>
+
+                        <button
+                            class="copy"
+                            data-copy="fahrenheitValue">
+
+                            📋
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="result-card">
+
+                    <div>
+
+                        <h3>
+                            Kelvin
+                        </h3>
+
+                    </div>
+
+                    <div class="value">
+
+                        <span id="kelvinValue">
+                            --
+                        </span>
+
+                        <button
+                            class="copy"
+                            data-copy="kelvinValue">
+
+                            📋
+
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Temperature Facts -->
+
+            <div class="facts">
+
+                <h2>🌍 Temperature Facts</h2>
+
+                <p id="factText">
+                    Enter a temperature to discover an interesting fact.
+                </p>
+
+            </div>
+
+            <!-- History -->
+
+            <div class="history">
+
+                <div class="history-header">
+
+                    <h2>Recent Conversions</h2>
+
+                    <button id="clearHistory">
+                        Clear
+                    </button>
+
+                </div>
+
+                <ul id="historyList">
+
+                    <li>
+                        No history available
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- Toast -->
+
+            <div
+                id="toast"
+                class="toast">
+
+                Copied Successfully ✅
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+
+            Built with ❤️ using HTML, CSS & JavaScript
+
+        </p>
+
+    </footer>
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
